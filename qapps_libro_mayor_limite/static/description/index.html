@@ -1,0 +1,81 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">A general ledger that does not take the server down</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">It counts the lines before building the report and, if there are too many, offers the Excel.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">Someone asks for the general ledger of two years on screen, the server runs out of memory and everybody else is left waiting. This module <b>counts the lines before building the report</b>: above the maximum you set, it shows a message and a button that downloads the same ledger in Excel.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Counts first, with the same filters as the report:</b> dates, accounts, partners, journals and state of the entries.</li>
+<li><b>Stops only what does not fit:</b> screen and PDF. Excel has no limit.</li>
+<li><b>"Descargar Excel" button</b> in the message, with the same filters already applied.</li>
+<li><b>Separate maximum for the PDF</b>, which needs more memory than the screen.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="mayor_limite_1_aviso.png" alt="The message, with the button that downloads the Excel" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The message, with the button that downloads the Excel / El aviso, con el bot&#243;n que descarga el Excel</p>
+<img src="mayor_limite_2_parametros.png" alt="The two system parameters" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The two system parameters / Los dos par&#225;metros del sistema</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Databases with a lot of accounting lines and a server with limited memory.</li>
+<li>Whoever administers Odoo and has seen it restart because of a report.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Install it. Until you set a maximum it does nothing.</li>
+<li>In Settings &gt; Technical &gt; System Parameters create <b>qapps_libro_mayor_limite.max_lineas</b> with the maximum number of lines, for example 25000.</li>
+<li>If you want a different maximum for the PDF, also create <b>qapps_libro_mayor_limite.max_lineas_pdf</b>.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Without those system parameters the module does nothing</b> and the report is the OCA one.</li>
+<li>It requires <b>account_financial_report</b>, from OCA. Tested with 16.0.1.18.1.</li>
+<li>It applies to the general ledger, not to the other reports.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>What maximum should I set?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">It depends on the memory of the server. As a reference, measured on a real database: about 142,000 lines needed almost 3 GB on screen or PDF, and came out in Excel in one minute. With 20,353 lines, 551 MB on screen and 1,357 MB as a PDF.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it change the figures of the report?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. The report that is generated is the OCA one.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>In which language is it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The screens are in Spanish. The labels can be translated from Odoo like those of any other module.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Un libro mayor que no deja sin servicio al servidor</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Cuenta las l&#237;neas antes de armar el reporte y, si son demasiadas, ofrece el Excel.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">Alguien pide en pantalla el libro mayor de dos a&#241;os, el servidor se queda sin memoria y el resto espera. Este m&#243;dulo <b>cuenta las l&#237;neas antes de armar el reporte</b>: por encima del m&#225;ximo configurado muestra un aviso y un bot&#243;n que descarga el mismo mayor en Excel.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Primero cuenta, con los mismos filtros del reporte:</b> fechas, cuentas, contactos, diarios y estado de los asientos.</li>
+<li><b>Frena solo lo que no entra:</b> pantalla y PDF. El Excel no tiene l&#237;mite.</li>
+<li><b>Bot&#243;n "Descargar Excel"</b> en el aviso, con los mismos filtros ya aplicados.</li>
+<li><b>M&#225;ximo aparte para el PDF</b>, que necesita m&#225;s memoria que la pantalla.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Bases con muchos apuntes contables y un servidor con memoria limitada.</li>
+<li>Quien administra Odoo y lo vio reiniciarse por un reporte.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Inst&#225;lelo. Hasta que se configure un m&#225;ximo no hace nada.</li>
+<li>En Ajustes &gt; T&#233;cnico &gt; Par&#225;metros del sistema cree <b>qapps_libro_mayor_limite.max_lineas</b> con la cantidad m&#225;xima de l&#237;neas, por ejemplo 25000.</li>
+<li>Si quiere otro m&#225;ximo para el PDF, cree tambi&#233;n <b>qapps_libro_mayor_limite.max_lineas_pdf</b>.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Sin esos par&#225;metros del sistema el m&#243;dulo no hace nada</b> y el reporte es el de OCA.</li>
+<li>Requiere <b>account_financial_report</b>, de OCA. Probado con la 16.0.1.18.1.</li>
+<li>Se aplica al libro mayor, no a los dem&#225;s reportes.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Qu&#233; m&#225;ximo conviene poner?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Depende de la memoria del servidor. Como referencia, medido en una base real: unas 142.000 l&#237;neas necesitaron casi 3 GB en pantalla o PDF, y salieron en Excel en un minuto. Con 20.353 l&#237;neas, 551 MB en pantalla y 1.357 MB en PDF.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Cambia los n&#250;meros del reporte?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. El reporte que se genera es el de OCA.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; idioma est&#225;?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Las pantallas est&#225;n en espa&#241;ol. Las etiquetas se pueden traducir desde Odoo, como las de cualquier m&#243;dulo.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_libro_mayor_limite" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_libro_mayor_limite" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>
