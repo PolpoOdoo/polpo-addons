@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_qapps_supplierinfo_sync,qapps.supplierinfo.sync,model_qapps_supplierinfo_sync,purchase.group_purchase_manager,1,1,1,1
+access_qapps_supplierinfo_sync_line,qapps.supplierinfo.sync.line,model_qapps_supplierinfo_sync_line,purchase.group_purchase_manager,1,1,1,1

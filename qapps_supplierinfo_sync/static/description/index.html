@@ -1,0 +1,89 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">Vendor prices that follow your last purchase</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">Odoo creates the vendor price the first time you buy and never looks at it again. This module keeps it up to date.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">The first purchase of a product creates its vendor price. The following ones do not touch it: months later the suggested price of a new purchase order is still the old one, sometimes in the wrong currency. This module <b>updates price and currency every time a purchase order is confirmed</b>, and includes a wizard to correct the prices you already have.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>On confirming a purchase order</b>, the vendor price of each product takes the price and the currency of that purchase.</li>
+<li><b>Quantity breaks and variants are respected:</b> only the price that corresponds to the quantity and the variant that were bought is updated. The others stay as they were.</li>
+<li><b>Units of measure:</b> the price is converted to the purchase unit of the product.</li>
+<li><b>The purchase currency of the vendor</b> is also updated, in the company of the order.</li>
+<li><b>Wizard with preview</b> for the existing vendor prices: it shows the current and the proposed price of each one, and writes only when you apply.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="tarifas_1_producto.png" alt="Vendor prices of a product, with quantity breaks" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Vendor prices of a product, with quantity breaks / Tarifas de proveedor de un producto, con escalas de cantidad</p>
+<img src="tarifas_2_asistente.png" alt="Preview of the changes before applying them" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Preview of the changes before applying them / Vista previa de los cambios antes de aplicarlos</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Companies that buy in more than one currency and find vendor prices in the wrong one.</li>
+<li>Purchasing teams that rely on the suggested price of the order.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Install it: from then on each confirmed purchase order updates its vendor prices.</li>
+<li>For the past, open Purchase &gt; Configuration &gt; "Sincronizar tarifas de proveedor".</li>
+<li>Choose vendors and options, simulate, and review the list.</li>
+<li>If something should not change, go back and narrow it down by vendor. Then apply.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>It works from the moment it is installed</b>, with no switch: every confirmed purchase order updates vendor prices.</li>
+<li><b>It changes the purchase currency of the vendor</b> in the company of the order to the currency of the last purchase.</li>
+<li>A purchase below the minimum quantity of every price of that vendor updates none, because Odoo does not apply them to it either.</li>
+<li>Expired vendor prices are not touched.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it change confirmed purchase orders?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. It only writes vendor prices and the purchase currency of the vendor.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>What if the last purchase had a special price?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">That price becomes the vendor price until the next purchase, or until you correct it by hand.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it need any setup?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">None.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>In which language is it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The screens are in Spanish. The labels can be translated from Odoo like those of any other module.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Tarifas de proveedor que siguen a la &#250;ltima compra</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Odoo crea la tarifa la primera vez que se compra y no la vuelve a mirar. Este m&#243;dulo la mantiene al d&#237;a.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">La primera compra de un producto crea la tarifa del proveedor. Las siguientes no la tocan: meses despu&#233;s, el precio sugerido de una orden nueva sigue siendo el viejo, a veces en otra moneda. Este m&#243;dulo <b>actualiza precio y moneda cada vez que se confirma una orden de compra</b>, e incluye un asistente para corregir las tarifas que ya existen.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Al confirmar una orden de compra</b>, la tarifa de cada producto toma el precio y la moneda de esa compra.</li>
+<li><b>Respeta escalas de cantidad y variantes:</b> solo se actualiza la tarifa que corresponde a la cantidad y a la variante compradas. Las dem&#225;s quedan como estaban.</li>
+<li><b>Unidades de medida:</b> el precio se convierte a la unidad de compra del producto.</li>
+<li><b>La moneda de compra del proveedor</b> tambi&#233;n se actualiza, en la compa&#241;&#237;a de la orden.</li>
+<li><b>Asistente con vista previa</b> para las tarifas existentes: muestra el precio actual y el propuesto de cada una, y escribe reci&#233;n al aplicar.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Empresas que compran en m&#225;s de una moneda y encuentran tarifas en la moneda equivocada.</li>
+<li>Equipos de compras que se apoyan en el precio sugerido de la orden.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Inst&#225;lelo: desde ese momento cada orden de compra confirmada actualiza sus tarifas.</li>
+<li>Para lo anterior, abra Compra &gt; Configuraci&#243;n &gt; "Sincronizar tarifas de proveedor".</li>
+<li>Elija proveedores y opciones, simule y revise la lista.</li>
+<li>Si algo no tiene que cambiar, vuelva atr&#225;s y acote por proveedor. Despu&#233;s aplique.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Act&#250;a desde que se instala</b>, sin un interruptor: cada orden de compra confirmada actualiza tarifas.</li>
+<li><b>Cambia la moneda de compra del proveedor</b>, en la compa&#241;&#237;a de la orden, por la de la &#250;ltima compra.</li>
+<li>Una compra por debajo de la cantidad m&#237;nima de todas las tarifas de ese proveedor no actualiza ninguna, porque Odoo tampoco se las aplica.</li>
+<li>Las tarifas vencidas no se tocan.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Modifica &#243;rdenes de compra confirmadas?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. Solo escribe tarifas de proveedor y la moneda de compra del proveedor.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Y si la &#250;ltima compra tuvo un precio especial?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Ese precio queda en la tarifa hasta la pr&#243;xima compra, o hasta que se corrija a mano.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Necesita configuraci&#243;n?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; idioma est&#225;?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Las pantallas est&#225;n en espa&#241;ol. Las etiquetas se pueden traducir desde Odoo, como las de cualquier m&#243;dulo.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_supplierinfo_sync" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_supplierinfo_sync" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>

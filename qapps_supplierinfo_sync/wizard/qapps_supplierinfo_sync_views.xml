@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+
+        <record id="qapps_supplierinfo_sync_form" model="ir.ui.view">
+            <field name="name">qapps.supplierinfo.sync.form</field>
+            <field name="model">qapps.supplierinfo.sync</field>
+            <field name="arch" type="xml">
+                <form string="Sincronizar tarifas de proveedor">
+                    <field name="state" invisible="1" />
+                    <div attrs="{'invisible': [('state', '!=', 'init')]}">
+                        <div class="alert alert-info" role="alert">
+                            Odoo crea la tarifa de un proveedor una sola vez y no la
+                            vuelve a actualizar: ni el precio ni la moneda. Este
+                            asistente las recalcula desde la última compra confirmada,
+                            con el precio y la moneda tal como se compraron. No escribe
+                            nada hasta que se confirma.
+                        </div>
+                        <group>
+                            <field
+                                name="company_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                            <field
+                                name="partner_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                                placeholder="Todos los proveedores"
+                            />
+                            <field name="solo_moneda_distinta" />
+                            <field name="completar_moneda_proveedor" />
+                        </group>
+                    </div>
+                    <div attrs="{'invisible': [('state', '!=', 'preview')]}">
+                        <field name="line_ids" nolabel="1" readonly="1">
+                            <tree create="false" delete="false">
+                                <field name="tipo" />
+                                <field name="partner_id" />
+                                <field name="product_tmpl_id" />
+                                <field name="product_id" optional="show" groups="product.group_product_variant" />
+                                <field name="min_qty" optional="show" />
+                                <field name="company_id" groups="base.group_multi_company" />
+                                <field name="currency_actual_id" />
+                                <field name="currency_nueva_id" />
+                                <field name="precio_actual" />
+                                <field name="precio_nuevo" />
+                                <field name="purchase_order_id" optional="show" />
+                                <field name="fecha_compra" optional="hide" />
+                            </tree>
+                        </field>
+                    </div>
+                    <footer>
+                        <button
+                            name="action_simular"
+                            string="Simular"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'init')]}"
+                        />
+                        <button
+                            name="action_aplicar"
+                            string="Aplicar"
+                            type="object"
+                            class="btn-primary"
+                            confirm="Se van a escribir los cambios listados sobre las tarifas de proveedor. ¿Confirmar?"
+                            attrs="{'invisible': [('state', '!=', 'preview')]}"
+                        />
+                        <button
+                            name="action_volver"
+                            string="Volver"
+                            type="object"
+                            attrs="{'invisible': [('state', '!=', 'preview')]}"
+                        />
+                        <button string="Cancelar" class="btn-secondary" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="qapps_supplierinfo_sync_action" model="ir.actions.act_window">
+            <field name="name">Sincronizar tarifas de proveedor</field>
+            <field name="res_model">qapps.supplierinfo.sync</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+            id="qapps_supplierinfo_sync_menu"
+            name="Sincronizar tarifas de proveedor"
+            parent="purchase.menu_purchase_config"
+            action="qapps_supplierinfo_sync_action"
+            groups="purchase.group_purchase_manager"
+            sequence="90"
+        />
+
+    </data>
+</odoo>
