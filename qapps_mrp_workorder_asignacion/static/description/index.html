@@ -1,0 +1,81 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">Everyone knows which work order is theirs</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">Plan the operator of each work order, before anyone starts it.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">In Odoo Community a work order only shows who worked on it once time has been recorded. Before that, who does what is on a whiteboard or in a message. This module adds the <b>operator planned for each work order</b>, and a filter so that everyone finds their own.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>"Asignado a" field</b> on the work order, independent from the responsible of the manufacturing order.</li>
+<li><b>In the list, the form and the kanban card</b>, and in the work orders tab of the manufacturing order.</li>
+<li><b>"Mis &#243;rdenes de trabajo" and "Sin asignar" filters</b>, and grouping by operator.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="asignacion_1_lista.png" alt="Work orders grouped by operator" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Work orders grouped by operator / &#211;rdenes de trabajo agrupadas por operario</p>
+<img src="asignacion_2_fabricacion.png" alt="The operator of each task, inside the manufacturing order" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The operator of each task, inside the manufacturing order / El operario de cada tarea, dentro de la orden de fabricaci&#243;n</p>
+<img src="asignacion_3_kanban.png" alt="Kanban cards with the assigned operator" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Kanban cards with the assigned operator / Tarjetas del kanban con el operario asignado</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Workshops and factories on Odoo Community with several operators per work center.</li>
+<li>Production managers who share out the work for the day.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Open the manufacturing order and choose the operator in each work order.</li>
+<li>The operator opens the work orders and uses the filter "Mis &#243;rdenes de trabajo".</li>
+<li>The manager uses "Sin asignar" to see what is left to share out.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Meant for Odoo Community.</b> Odoo Enterprise has its own operator assignment in Shop Floor.</li>
+<li>It does not change permissions or time tracking: start, pause and finish are recorded under the user who does them.</li>
+<li>It does not hide the tasks of others and it does not send notifications.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Can someone else do the task?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Yes. The assignment is a plan, it does not block anyone.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it need any setup?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">None. Work orders have to be enabled in Manufacturing.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>In which language is it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The screens are in Spanish. The labels can be translated from Odoo like those of any other module.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Cada uno sabe cu&#225;l es su orden de trabajo</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Planifique el operario de cada orden de trabajo antes de que alguien la empiece.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">En Odoo Community, en una orden de trabajo solo se sabe qui&#233;n trabaj&#243; cuando ya hay tiempo registrado. Antes de eso, qui&#233;n hace qu&#233; est&#225; en un pizarr&#243;n o en un mensaje. Este m&#243;dulo agrega el <b>operario planificado de cada orden de trabajo</b>, y un filtro para que cada uno encuentre las suyas.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Campo "Asignado a"</b> en la orden de trabajo, independiente del responsable de la orden de fabricaci&#243;n.</li>
+<li><b>En la lista, el formulario y la tarjeta del kanban</b>, y en la pesta&#241;a de &#243;rdenes de trabajo de la orden de fabricaci&#243;n.</li>
+<li><b>Filtros "Mis &#243;rdenes de trabajo" y "Sin asignar"</b>, y agrupaci&#243;n por operario.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Talleres y f&#225;bricas en Odoo Community con varios operarios por centro de trabajo.</li>
+<li>Encargados de producci&#243;n que reparten el trabajo del d&#237;a.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Abra la orden de fabricaci&#243;n y elija el operario en cada orden de trabajo.</li>
+<li>El operario abre las &#243;rdenes de trabajo y usa el filtro "Mis &#243;rdenes de trabajo".</li>
+<li>El encargado usa "Sin asignar" para ver qu&#233; falta repartir.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Pensado para Odoo Community.</b> Odoo Enterprise trae su propia asignaci&#243;n de operarios en Taller.</li>
+<li>No cambia permisos ni el registro de tiempos: iniciar, pausar y terminar quedan a nombre de quien ejecuta.</li>
+<li>No oculta las tareas ajenas ni manda notificaciones.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Puede hacer la tarea otra persona?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">S&#237;. La asignaci&#243;n es un plan, no bloquea a nadie.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Necesita configuraci&#243;n?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. Las &#243;rdenes de trabajo tienen que estar activadas en Fabricaci&#243;n.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; idioma est&#225;?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Las pantallas est&#225;n en espa&#241;ol. Las etiquetas se pueden traducir desde Odoo, como las de cualquier m&#243;dulo.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_mrp_workorder_asignacion" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_mrp_workorder_asignacion" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>
