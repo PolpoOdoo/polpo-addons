@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="qapps_delivery_note_view_picking_form" model="ir.ui.view">
+        <field name="name">qapps.delivery.note.stock.picking.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <!-- Arriba de la nota interna: son dos cosas distintas y conviene
+                 que se vean juntas para no confundirlas. -->
+            <field name="note" position="before">
+                <field
+                    name="nota_entrega"
+                    string="Notas de entrega"
+                    placeholder="Viene del pedido de venta y se imprime en la orden de entrega"
+                />
+            </field>
+        </field>
+    </record>
+
+</odoo>

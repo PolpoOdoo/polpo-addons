@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="qapps_delivery_note_view_order_form" model="ir.ui.view">
+        <field name="name">qapps.delivery.note.sale.order.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <!-- Pestaña "Otra información", grupo de envío: al lado de la fecha
+                 de entrega, que es donde se mira lo que tiene que ver con la
+                 entrega. -->
+            <group name="sale_shipping" position="inside">
+                <field
+                    name="nota_entrega"
+                    placeholder="Instrucciones que tienen que llegar a quien entrega. Salen impresas en la orden de entrega."
+                />
+            </group>
+        </field>
+    </record>
+
+</odoo>
