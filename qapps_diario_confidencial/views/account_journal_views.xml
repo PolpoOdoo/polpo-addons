@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_journal_form_confidencial" model="ir.ui.view">
+        <field name="name">account.journal.form.confidencial</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="confidencial" groups="qapps_diario_confidencial.group_diario_confidencial"/>
+                <!-- Sin el permiso la casilla se ve pero no se cambia: explica por que faltan asientos. -->
+                <field name="confidencial" readonly="1" groups="account.group_account_manager,!qapps_diario_confidencial.group_diario_confidencial"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

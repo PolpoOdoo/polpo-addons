@@ -1,0 +1,89 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">Payroll entries that not everyone can read</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">Mark a journal as confidential and only authorized users see what is in it.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">In Odoo, whoever can see the accounting sees all of it: salaries, partners' withdrawals, a sensitive bank account. Splitting the accounting is not an option, and taking away access leaves people unable to work. This module adds a <b>"Confidencial" checkbox to the journal</b>: what is in it is only visible to users with a specific permission.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Hides the entries and the journal items</b> of the journal in lists, searches and direct links.</li>
+<li><b>Also what comes from them:</b> analytic lines, payments, bank statements and their lines, and the invoice analysis.</li>
+<li><b>Accounting dashboard without amounts</b> for that journal: balance, chart and pending items are not shown to those without the permission.</li>
+<li><b>Only users with the permission can mark or unmark a journal</b>, and this is checked on the server, not just on the screen.</li>
+<li><b>Off by default:</b> while no journal is marked, its access rules are inactive.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="confidencial_1_diario.png" alt="The checkbox on the journal" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The checkbox on the journal / La casilla en el diario</p>
+<img src="confidencial_2_con_permiso.png" alt="Journal entries for a user with the permission" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Journal entries for a user with the permission / Los asientos para un usuario con el permiso</p>
+<img src="confidencial_3_sin_permiso.png" alt="The same list for a user without it" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The same list for a user without it / La misma lista para un usuario sin el permiso</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Companies that record payroll in Odoo and share the accounting among several people.</li>
+<li>Businesses with a bank account or a journal that only management should see.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>In the form of each authorized user, tick "Ver diarios confidenciales".</li>
+<li>With one of those users, open the journal and tick "Confidencial".</li>
+<li>Log in with a user without the permission and check that the entries are no longer there.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Complete accounting reports have to be issued by someone with the permission.</b> For the others the confidential entries are not added up, so a balance may look unbalanced.</li>
+<li><b>A system administrator can grant the permission to themselves.</b> It protects from the accounting users, not from whoever administers Odoo.</li>
+<li>Without the permission it is not possible to record entries or payments in that journal, or to reconcile its items.</li>
+<li>An invoice that the user can see still shows the payment it received, even if the payment is in a confidential journal.</li>
+<li>A module that reads the database directly, without the access rules, can show those amounts.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it work with bank and cash journals?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Yes. Payments and statements of the journal are hidden, and the lists open normally with the rest.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>What happens if I uninstall it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The entries are visible again to everyone with access to the accounting. No entry is modified.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>In which language is it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The screens are in Spanish. The labels can be translated from Odoo like those of any other module.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Asientos de sueldos que no todos pueden leer</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Marque un diario como confidencial y solo los usuarios autorizados ven lo que hay en &#233;l.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">En Odoo, quien ve la contabilidad la ve entera: sueldos, retiros de socios, una cuenta bancaria sensible. Separar la contabilidad no es una opci&#243;n, y quitar el acceso deja a la gente sin poder trabajar. Este m&#243;dulo agrega la casilla <b>"Confidencial" en el diario</b>: lo que hay en &#233;l solo lo ven los usuarios con un permiso espec&#237;fico.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Oculta los asientos y los apuntes</b> del diario en listas, b&#250;squedas y enlaces directos.</li>
+<li><b>Tambi&#233;n lo que sale de ellos:</b> l&#237;neas anal&#237;ticas, pagos, extractos bancarios y sus l&#237;neas, y el an&#225;lisis de facturas.</li>
+<li><b>Tablero de contabilidad sin importes</b> para ese diario: el saldo, el gr&#225;fico y los pendientes no se muestran a quien no tiene el permiso.</li>
+<li><b>Solo quien tiene el permiso puede marcar o desmarcar un diario</b>, con control en el servidor y no solo en la pantalla.</li>
+<li><b>Apagado por defecto:</b> mientras ning&#250;n diario est&#233; marcado, sus reglas de acceso est&#225;n inactivas.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Empresas que registran sueldos en Odoo y comparten la contabilidad entre varias personas.</li>
+<li>Negocios con una cuenta bancaria o un diario que solo tiene que ver la direcci&#243;n.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>En la ficha de cada usuario autorizado, marque "Ver diarios confidenciales".</li>
+<li>Con uno de esos usuarios, abra el diario y marque "Confidencial".</li>
+<li>Entre con un usuario sin el permiso y compruebe que los asientos ya no est&#225;n.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Los informes contables completos los tiene que emitir alguien con el permiso.</b> Para el resto los asientos confidenciales no suman, as&#237; que un balance puede no cerrar.</li>
+<li><b>Un administrador del sistema se puede dar el permiso a s&#237; mismo.</b> Protege de los usuarios de contabilidad, no de quien administra Odoo.</li>
+<li>Sin el permiso no se pueden registrar asientos ni pagos en ese diario, ni conciliar sus apuntes.</li>
+<li>Una factura que el usuario puede ver sigue mostrando el pago que recibi&#243;, aunque el pago est&#233; en un diario confidencial.</li>
+<li>Un m&#243;dulo que lea la base directamente, sin las reglas de acceso, puede mostrar esos importes.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Sirve para diarios de banco y caja?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">S&#237;. Se ocultan los pagos y los extractos del diario, y las listas abren normalmente con el resto.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Qu&#233; pasa si se desinstala?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Los asientos vuelven a ser visibles para todos los que tienen acceso a la contabilidad. No se modifica ning&#250;n asiento.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; idioma est&#225;?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Las pantallas est&#225;n en espa&#241;ol. Las etiquetas se pueden traducir desde Odoo, como las de cualquier m&#243;dulo.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_diario_confidencial" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_diario_confidencial" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>

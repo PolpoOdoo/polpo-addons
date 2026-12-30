@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_diario_confidencial" model="res.groups">
+        <field name="name">Ver diarios confidenciales</field>
+        <field name="category_id" ref="base.module_category_accounting_accounting"/>
+        <field name="comment">Ve los asientos, apuntes, pagos, extractos y líneas analíticas de los diarios marcados como confidenciales, también en los informes contables, y puede marcar o desmarcar un diario como confidencial.</field>
+    </record>
+
+    <!-- Reglas globales: se combinan con AND con las demas, asi ningun otro grupo las
+         saltea. Nacen inactivas; _sincronizar_reglas_confidencial las prende solo si hay
+         algun diario confidencial, y corre al final de cada instalacion o -u. -->
+    <record id="regla_asiento_diario_confidencial" model="ir.rule">
+        <field name="name">Asientos de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else [('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <record id="regla_apunte_diario_confidencial" model="ir.rule">
+        <field name="name">Apuntes de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else [('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <!-- Las lineas analiticas que no vienen de un apunte no tienen diario y se siguen viendo. -->
+    <record id="regla_analitica_diario_confidencial" model="ir.rule">
+        <field name="name">Líneas analíticas de diarios confidenciales</field>
+        <field name="model_id" ref="analytic.model_account_analytic_line"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else ['|', ('move_line_id', '=', False), ('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <!-- Los pagos y las lineas de extracto heredan del asiento por _inherits: la regla del
+         asiento no los filtra. -->
+    <record id="regla_pago_diario_confidencial" model="ir.rule">
+        <field name="name">Pagos de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else [('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <record id="regla_linea_extracto_diario_confidencial" model="ir.rule">
+        <field name="name">Líneas de extracto de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_bank_statement_line"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else [('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <!-- El diario de un extracto sale de sus lineas: uno vacio no tiene. -->
+    <record id="regla_extracto_diario_confidencial" model="ir.rule">
+        <field name="name">Extractos de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_bank_statement"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else ['|', ('journal_id', '=', False), ('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <!-- El analisis de facturas es una vista SQL con regla propia. -->
+    <record id="regla_analisis_facturas_diario_confidencial" model="ir.rule">
+        <field name="name">Análisis de facturas de diarios confidenciales</field>
+        <field name="model_id" ref="account.model_account_invoice_report"/>
+        <field name="active" eval="False"/>
+        <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else [('journal_id.confidencial', '=', False)]</field>
+    </record>
+
+    <function model="account.journal" name="_sincronizar_reglas_confidencial"/>
+</odoo>
