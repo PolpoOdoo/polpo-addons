@@ -1,0 +1,85 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">A general ledger you can read in foreign currency</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">Opening, cumulated and ending balances in foreign currency, for the OCA general ledger and trial balance.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">A customer or vendor account usually has items in more than one currency. The foreign currency columns of the OCA report leave its opening balance at zero, or add company currency amounts to foreign ones. This module <b>calculates those columns only with foreign currency items</b>, starting from the real opening balance.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Accounts with their own foreign currency</b> show the opening balance in that currency, and the cumulated and ending balances start from it.</li>
+<li><b>Accounts without one</b>, such as receivables and payables, show the opening, cumulated and ending balances of their foreign currency items.</li>
+<li><b>With more than one foreign currency</b> each line keeps the cumulated balance of its own currency, and the opening and ending cells stay empty, because a single balance does not exist.</li>
+<li><b>Trial balance:</b> foreign currency balances for the accounts whose whole balance is in one foreign currency.</li>
+<li><b>On screen, PDF and Excel.</b></li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="mayor_moneda_1_pantalla.png" alt="General ledger with balances in foreign currency" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">General ledger with balances in foreign currency / Libro mayor con saldos en moneda extranjera</p>
+<img src="mayor_moneda_2_balance.png" alt="Trial balance with foreign currency columns" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Trial balance with foreign currency columns / Balance de sumas y saldos con las columnas en moneda extranjera</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Companies that invoice or buy in dollars or another foreign currency.</li>
+<li>Accountants who check the balance of an account against a statement in its original currency.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Open the OCA general ledger or trial balance.</li>
+<li>Tick the option to show foreign currency.</li>
+<li>Read the opening, cumulated and ending balances in the currency of the items.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>It requires <b>account_financial_report</b>, from OCA. Tested with 16.0.1.18.1.</li>
+<li><b>It only changes how the reports are shown.</b> No journal entry is modified, and without the foreign currency option the reports are the OCA ones.</li>
+<li>Grouped by analytic account, the trial balance shows no foreign currency amounts for accounts without their own currency.</li>
+<li>If account_fiscal_year_closing is installed, the cumulated balance starts again after the closing.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Why is a cell empty?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Because that account mixes currencies and one amount would be a partial balance.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it need any setup?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">None.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it work with the Enterprise reports?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. It extends the OCA reports.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Un libro mayor que se puede leer en moneda extranjera</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Saldo inicial, acumulado y final en moneda extranjera, para el libro mayor y el balance de sumas y saldos de OCA.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">Una cuenta de clientes o de proveedores suele tener apuntes en m&#225;s de una moneda. Las columnas en moneda extranjera del reporte de OCA dejan su saldo inicial en cero, o suman importes en la moneda de la compa&#241;&#237;a con los de otra moneda. Este m&#243;dulo <b>calcula esas columnas solo con los apuntes en moneda extranjera</b>, a partir del saldo inicial real.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Las cuentas con moneda extranjera propia</b> muestran el saldo inicial en esa moneda, y el acumulado y el final parten de &#233;l.</li>
+<li><b>Las cuentas sin una</b>, como deudores y acreedores, muestran el saldo inicial, el acumulado y el final de sus apuntes en moneda extranjera.</li>
+<li><b>Con m&#225;s de una moneda extranjera</b> cada l&#237;nea conserva el acumulado de su moneda, y las celdas de inicial y final quedan vac&#237;as, porque no existe un &#250;nico saldo.</li>
+<li><b>Balance de sumas y saldos:</b> saldos en moneda extranjera para las cuentas cuyo saldo entero est&#225; en una misma moneda extranjera.</li>
+<li><b>En pantalla, PDF y Excel.</b></li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Empresas que facturan o compran en d&#243;lares u otra moneda extranjera.</li>
+<li>Contadores que controlan el saldo de una cuenta contra un estado de cuenta en su moneda original.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Abra el libro mayor o el balance de sumas y saldos de OCA.</li>
+<li>Marque la opci&#243;n de mostrar moneda extranjera.</li>
+<li>Lea el saldo inicial, el acumulado y el final en la moneda de los apuntes.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Requiere <b>account_financial_report</b>, de OCA. Probado con la 16.0.1.18.1.</li>
+<li><b>Solo cambia c&#243;mo se muestran los reportes.</b> No modifica ning&#250;n asiento, y sin la opci&#243;n de moneda extranjera los reportes son los de OCA.</li>
+<li>Agrupado por cuenta anal&#237;tica, el balance no muestra moneda extranjera en las cuentas sin moneda propia.</li>
+<li>Si account_fiscal_year_closing est&#225; instalado, el acumulado vuelve a empezar despu&#233;s del cierre.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Por qu&#233; una celda queda vac&#237;a?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Porque esa cuenta mezcla monedas y un importe ser&#237;a un saldo parcial.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Necesita configuraci&#243;n?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Funciona con los reportes de Enterprise?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. Extiende los reportes de OCA.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_libro_mayor_moneda" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_libro_mayor_moneda" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>

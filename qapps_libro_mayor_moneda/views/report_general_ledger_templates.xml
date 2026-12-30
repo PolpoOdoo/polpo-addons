@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- El acumulado en moneda extranjera sale calculado por moneda desde el
+         reporte; el de OCA suma entre si monedas distintas. -->
+    <template
+        id="report_general_ledger_lines_moneda"
+        inherit_id="account_financial_report.report_general_ledger_lines"
+    >
+        <xpath expr="//t[@t-set='total_bal_curr'][@t-if]" position="attributes">
+            <attribute
+                name="t-value"
+            >line['qapps_cumul_curr'] if line.get('qapps_cumul_curr') is not None else total_bal_curr + line['bal_curr']</attribute>
+        </xpath>
+    </template>
+</odoo>
