@@ -1,0 +1,91 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced" style="max-width:840px;margin:0 auto;padding:24px;font-family:Poppins,Arial,Helvetica,sans-serif">
+    <div style="border-left:6px solid #0FA656;padding-left:18px;margin-bottom:18px">
+      <h1 style="color:#1A252C;margin:0 0 6px;font-size:29px">Deliver and receive only what was scanned</h1>
+      <p style="color:#555;font-size:17px;margin:0;line-height:1.45">A handheld screen to check deliveries and receipts, product by product.</p>
+    </div>
+    <p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">A wrong product in the box is found out by the customer. This module adds a <b>screen made for a handheld with a barcode scanner</b>: the operator scans the delivery and then the products, and the screen says at once if something does not belong, is missing or is too much. What is processed is what was checked.</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">What it does</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Its own screen, from the menu:</b> scan the number of the delivery, receipt or order, or choose it from the pending list.</li>
+<li><b>Ordered, scanned and pending</b> for each product, with a warning in color and sound when the product does not belong or the quantity is exceeded.</li>
+<li><b>Undo</b> the last scan and enter a quantity by hand for large amounts.</li>
+<li><b>"Pasar lo controlado"</b> sets what was scanned as the quantity of the operation. When validating, Odoo offers the usual backorder for the rest.</li>
+<li><b>It does not let you process more than what was checked:</b> validating stops if the quantity of a checked product is higher.</li>
+<li><b>On-screen keyboard off by default</b>, so that it does not cover the screen of the handheld.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">The module on screen</h2>
+<img src="escaner_1_pantalla.png" alt="The screen on a handheld, with a delivery being checked" style="width:380px;max-width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The screen on a handheld, with a delivery being checked / La pantalla en un colector, con una entrega en control</p>
+<img src="escaner_2_aviso.png" alt="Warning when the product does not belong" style="width:380px;max-width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">Warning when the product does not belong / Aviso cuando el art&#237;culo no corresponde</p>
+<img src="escaner_3_operacion.png" alt="The delivery in Odoo, with the checked quantity" style="width:100%;border:1px solid #DDE4E7;border-radius:8px;margin:0 0 6px"/>
+<p style="margin:0 0 18px;color:#777;font-size:13px;line-height:1.45">The delivery in Odoo, with the checked quantity / La entrega en Odoo, con la cantidad controlada</p>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Who it is for</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Warehouses with handhelds, on Odoo Community or Enterprise.</li>
+<li>Companies that want to check deliveries without giving the operator the whole transfer form.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">How it works</h2>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Open Inventory &gt; Operations &gt; "Verificar con esc&#225;ner".</li>
+<li>Scan the number of the delivery or receipt.</li>
+<li>Scan the products, one by one or with a quantity.</li>
+<li>Press "Pasar lo controlado" and validate the operation in Odoo.</li>
+</ol>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Good to know before installing</h2>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Counts are kept in the <b>unit of measure of the product</b>: one scan is one unit.</li>
+<li>Products that were not scanned go to zero when passing what was checked, and can be entered by hand.</li>
+<li>It does not read lots or serial numbers.</li>
+</ul>
+<h2 style="color:#1A252C;font-size:21px;margin:26px 0 10px">Frequently asked questions</h2>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>How is it different from our "Barcode Transfer Check" (qapps_codbarra)?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">That one adds a barcode reader window and a "checked" flag to the transfer form, and it is used from the computer. This one is a separate screen for a handheld, it passes what was checked to the quantity of the operation and does not let you process more. They cover the same task: choose one.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Which scanner do I need?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Any scanner that types like a keyboard and sends Enter at the end.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>Does it need any setup?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">None. It requires the barcode or the internal reference filled in on the products.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>In which language is it?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">The screens are in Spanish. The labels can be translated from Odoo like those of any other module.</p>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+<h2 style="color:#1A252C;font-size:23px;margin:0 0 6px">Entregar y recibir solo lo que se escane&#243;</h2>
+<p style="color:#555;font-size:16px;margin:0 0 16px;line-height:1.45">Una pantalla para el colector que controla entregas y recepciones, art&#237;culo por art&#237;culo.</p>
+<p style="margin:0 0 20px;color:#333;line-height:1.6;font-size:15px">El art&#237;culo equivocado en la caja lo descubre el cliente. Este m&#243;dulo agrega una <b>pantalla pensada para un colector con lector de c&#243;digos</b>: el operario escanea la entrega y despu&#233;s los art&#237;culos, y la pantalla dice en el momento si algo no corresponde, falta o sobra. Lo que se procesa es lo que se control&#243;.</p>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Qu&#233; hace</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li><b>Pantalla propia, desde el men&#250;:</b> se escanea el n&#250;mero de la entrega, de la recepci&#243;n o del pedido, o se elige de la lista de pendientes.</li>
+<li><b>Pedido, escaneado y pendiente</b> de cada art&#237;culo, con aviso en color y sonido cuando el art&#237;culo no corresponde o se pasa de la cantidad.</li>
+<li><b>Deshacer</b> el &#250;ltimo escaneo y poner una cantidad a mano para cantidades grandes.</li>
+<li><b>"Pasar lo controlado"</b> pone lo escaneado como cantidad de la operaci&#243;n. Al validar, Odoo ofrece dejar pendiente el resto, como siempre.</li>
+<li><b>No deja procesar m&#225;s de lo controlado:</b> la validaci&#243;n se frena si la cantidad de un art&#237;culo controlado es mayor.</li>
+<li><b>Teclado en pantalla apagado por defecto</b>, para que no tape la pantalla del colector.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para qui&#233;n es</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Dep&#243;sitos con colectores, en Odoo Community o Enterprise.</li>
+<li>Empresas que quieren controlar entregas sin darle al operario el formulario completo del traslado.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">C&#243;mo funciona</h3>
+<ol style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Abra Inventario &gt; Operaciones &gt; "Verificar con esc&#225;ner".</li>
+<li>Escanee el n&#250;mero de la entrega o recepci&#243;n.</li>
+<li>Escanee los art&#237;culos, de a uno o con una cantidad.</li>
+<li>Presione "Pasar lo controlado" y valide la operaci&#243;n en Odoo.</li>
+</ol>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Para saber antes de instalar</h3>
+<ul style="color:#333;line-height:1.7;font-size:15px;margin:0;padding-left:22px">
+<li>Se cuenta en la <b>unidad de medida del producto</b>: un escaneo es una unidad.</li>
+<li>Los art&#237;culos que no se escanearon quedan en cero al pasar lo controlado, y se pueden cargar a mano.</li>
+<li>No lee lotes ni n&#250;meros de serie.</li>
+</ul>
+<h3 style="color:#1A252C;font-size:19px;margin:22px 0 10px">Preguntas frecuentes</h3>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; se diferencia de nuestro "Control de Traslados por C&#243;digo de Barras" (qapps_codbarra)?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Aquel agrega al formulario del traslado una ventana con lector de c&#243;digos y una marca de controlado, y se usa desde la computadora. Este es una pantalla aparte para un colector, pasa lo controlado a la cantidad de la operaci&#243;n y no deja procesar de m&#225;s. Cubren la misma tarea: elija uno.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Qu&#233; lector necesito?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Cualquiera que escriba como un teclado y mande Enter al final.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;Necesita configuraci&#243;n?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">No. Requiere el c&#243;digo de barras o la referencia interna en los productos.</p>
+<p style="margin:0 0 4px;color:#1A252C;font-size:15px"><b>&#191;En qu&#233; idioma est&#225;?</b></p><p style="margin:0 0 12px;color:#333;line-height:1.6;font-size:15px">Las pantallas est&#225;n en espa&#241;ol. Las etiquetas se pueden traducir desde Odoo, como las de cualquier m&#243;dulo.</p>
+<div style="background:#E9F7F0;border:1px solid #DDE4E7;border-radius:12px;padding:20px 22px;margin:28px 0 0">
+      <h2 style="color:#1A252C;font-size:19px;margin:0 0 8px">Interested in this module?</h2>
+      <p style="margin:0 0 10px;color:#333;line-height:1.6;font-size:15px">If you need it for another Odoo version, found a bug, or want to know more about us and our implementations, write to <a href="mailto:info@polpo.uy" style="color:#0FA656;text-decoration:none"><b>info@polpo.uy</b></a>, leave your question in our <a href="https://polpo.uy/contactus?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_escaner_stock" style="color:#0FA656;text-decoration:none"><b>contact form</b></a> or see what we do at <a href="https://polpo.uy/?utm_source=odoo_apps&amp;utm_medium=referral&amp;utm_campaign=qapps_escaner_stock" style="color:#0FA656;text-decoration:none"><b>polpo.uy</b></a>.</p>
+      <p style="margin:0;color:#4a5a52;line-height:1.55;font-size:13px"><i>Si lo necesita en otra versi&#243;n de Odoo, encontr&#243; un error o quiere saber m&#225;s sobre nosotros, escr&#237;banos a info@polpo.uy o use nuestro formulario de contacto.</i></p>
+    </div>
+<hr style="border:none;border-top:1px solid #DDE4E7;margin:26px 0"/>
+    <p style="color:#888;font-size:13px;margin:0">Developed by <a href="https://polpo.uy" style="color:#0FA656;text-decoration:none">Polpo ERP</a>, Odoo implementers from Uruguay for the whole region. Support: info@polpo.uy</p>
+  </div>
+</section>

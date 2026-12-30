@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="qapps_escaner_stock.Pantalla">
+        <div class="o_escaner h-100 overflow-auto p-2">
+            <div t-if="state.mensaje" t-attf-class="o_escaner_aviso alert mb-2 alert-{{ state.nivel === 'ok' ? 'success' : (state.nivel === 'error' ? 'danger' : 'info') }}">
+                <t t-esc="state.mensaje" />
+            </div>
+            <div class="d-flex gap-2 mb-2">
+                <input t-if="state.picking" type="number" min="1" step="any" class="form-control form-control-lg o_escaner_cantidad" t-model="state.cantidad" t-on-keydown="onKeydownCantidad" title="Cantidad" />
+                <input t-ref="codigo" type="text" class="form-control form-control-lg o_escaner_codigo" autocomplete="off" t-att-inputmode="state.teclado ? 'text' : 'none'" t-on-keydown="onKeydown" t-att-placeholder="state.picking ? 'Escanee un artículo' : 'Escanee o escriba la entrega o el pedido'" />
+                <button type="button" t-attf-class="btn o_escaner_teclado {{ state.teclado ? 'btn-primary' : 'btn-outline-secondary' }}" t-att-aria-pressed="state.teclado ? 'true' : 'false'" t-on-click="alternarTeclado">Teclado</button>
+            </div>
+            <t t-if="state.picking">
+                <div class="mb-2">
+                    <div class="fw-bold fs-5"><t t-esc="state.picking.name" /> <span class="text-muted fs-6" t-if="state.picking.origin">(<t t-esc="state.picking.origin" />)</span></div>
+                    <div class="text-muted" t-esc="state.picking.partner" />
+                    <div>Controlado <t t-esc="state.picking.total_escaneado" /> de <t t-esc="state.picking.total_pedido" /></div>
+                </div>
+                <table class="table table-sm o_escaner_tabla mb-2">
+                    <thead>
+                        <tr><th>Artículo</th><th class="text-end">Pedido</th><th class="text-end">Escan.</th><th class="text-end">Falta</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="state.picking.lineas" t-as="linea" t-key="linea.move_id" t-att-class="claseFila(linea)">
+                            <td><div class="fw-bold" t-esc="linea.codigo" /><div class="small" t-esc="linea.descripcion" /></td>
+                            <td class="text-end" t-esc="linea.pedida" />
+                            <td class="text-end" t-esc="linea.escaneada" />
+                            <td class="text-end fw-bold" t-esc="linea.pendiente" />
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-secondary" t-att-disabled="!state.ultimo or state.ocupado" t-on-click="deshacer">Deshacer último</button>
+                    <button class="btn btn-secondary" t-att-disabled="state.ocupado" t-on-click="otra">Otra operación</button>
+                    <button class="btn btn-secondary o_escaner_pasar" t-att-disabled="state.ocupado or !state.picking.total_escaneado" t-on-click="pasarControlado">Pasar lo controlado</button>
+                    <button class="btn btn-primary" t-on-click="abrirEnOdoo">Abrir en Odoo</button>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="list-group">
+                    <button t-foreach="state.pendientes" t-as="p" t-key="p.id" class="list-group-item list-group-item-action" t-on-click="() => this.abrir(p.id)">
+                        <div class="fw-bold"><t t-esc="p.name" /> <span class="text-muted" t-if="p.origin">(<t t-esc="p.origin" />)</span></div>
+                        <div class="small"><t t-esc="p.partner" /> · <t t-esc="p.fecha" /></div>
+                    </button>
+                </div>
+                <div t-if="!state.pendientes.length" class="text-muted">No hay operaciones listas para controlar.</div>
+                <div t-if="state.offset or state.hayMas" class="d-flex gap-2 mt-2 o_escaner_paginas">
+                    <button class="btn btn-secondary" t-att-disabled="!state.offset" t-on-click="paginaAnterior">Anteriores</button>
+                    <button class="btn btn-secondary" t-att-disabled="!state.hayMas" t-on-click="paginaSiguiente">Siguientes</button>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

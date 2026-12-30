@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_escaner_stock" model="ir.actions.client">
+        <field name="name">Verificar con escáner</field>
+        <field name="tag">qapps_escaner_stock.pantalla</field>
+    </record>
+
+    <menuitem
+        id="menu_escaner_stock"
+        name="Verificar con escáner"
+        parent="stock.menu_stock_warehouse_mgmt"
+        action="action_escaner_stock"
+        groups="stock.group_stock_user"
+        sequence="1"
+    />
+</odoo>

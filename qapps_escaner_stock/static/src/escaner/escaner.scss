@@ -1,0 +1,17 @@
+.o_escaner {
+    max-width: 720px;
+    .o_escaner_aviso {
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+    .o_escaner_cantidad {
+        max-width: 5.5rem;
+    }
+    .o_escaner_teclado {
+        flex-shrink: 0;
+    }
+    .o_escaner_tabla td,
+    .o_escaner_tabla th {
+        vertical-align: middle;
+    }
+}

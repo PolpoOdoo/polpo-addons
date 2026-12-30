@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_picking_form_escaner" model="ir.ui.view">
+        <field name="name">stock.picking.form.escaner</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="escaner_controlado" invisible="1" />
+                <button
+                    name="action_escaner_aplicar"
+                    type="object"
+                    string="Pasar lo controlado"
+                    invisible="not escaner_controlado or state not in ('confirmed', 'waiting', 'assigned')"
+                    help="Pone como cantidad de cada artículo lo controlado con el escáner; al validar, lo que falta puede quedar pendiente."
+                />
+                <button
+                    name="action_escaner_reiniciar"
+                    type="object"
+                    string="Reiniciar control"
+                    invisible="not escaner_controlado or state not in ('confirmed', 'waiting', 'assigned')"
+                    confirm="¿Borrar lo controlado con el escáner en esta operación?"
+                />
+            </xpath>
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
+                <field name="escaner_cantidad" optional="show" readonly="1" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
