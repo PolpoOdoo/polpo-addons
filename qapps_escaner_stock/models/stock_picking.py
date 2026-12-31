@@ -13,7 +13,7 @@
 # stock.move.product_qty, que es lo pedido convertido a esa unidad.
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools import float_compare, float_is_zero, float_round
+from odoo.tools import float_compare, float_is_zero, float_repr, float_round
 
 ESTADOS_ABIERTOS = ("confirmed", "waiting", "assigned")
 
@@ -97,6 +97,12 @@ class StockPicking(models.Model):
     @staticmethod
     def _escaner_libre(move):
         return max(move.product_qty - move.escaner_cantidad, 0.0)
+
+    @staticmethod
+    def _escaner_numero(cantidad, uom):
+        """Cantidad para un aviso: con los decimales que tenga, sin ceros de mas (1, no 1.0)."""
+        cantidad = float_round(cantidad, precision_rounding=uom.rounding)
+        return float_repr(cantidad, 6).rstrip("0").rstrip(".")
 
     def escaner_datos(self):
         self.ensure_one()
@@ -198,8 +204,8 @@ class StockPicking(models.Model):
                 _(
                     "%(producto)s: se pasa de lo pedido. Quedan %(pendiente)s y se escanearon %(cantidad)s.",
                     producto=producto.display_name,
-                    pendiente=float_round(pendiente, precision_rounding=rounding),
-                    cantidad=float_round(cantidad, precision_rounding=rounding),
+                    pendiente=self._escaner_numero(pendiente, producto.uom_id),
+                    cantidad=self._escaner_numero(cantidad, producto.uom_id),
                 ),
             )
         restante = cantidad
@@ -219,9 +225,9 @@ class StockPicking(models.Model):
             _(
                 "%(producto)s: %(cantidad)s. Faltan %(falta)s.",
                 producto=producto.display_name,
-                cantidad=float_round(cantidad, precision_rounding=rounding),
-                falta=float_round(
-                    max(pendiente - cantidad, 0.0), precision_rounding=rounding
+                cantidad=self._escaner_numero(cantidad, producto.uom_id),
+                falta=self._escaner_numero(
+                    max(pendiente - cantidad, 0.0), producto.uom_id
                 ),
             ),
             ultimo,
@@ -311,15 +317,12 @@ class StockPicking(models.Model):
                     "- %s: controlado %s, a procesar %s"
                     % (
                         m.product_id.display_name,
-                        float_round(
-                            m.escaner_cantidad,
-                            precision_rounding=m.product_id.uom_id.rounding,
-                        ),
-                        float_round(
+                        self._escaner_numero(m.escaner_cantidad, m.product_id.uom_id),
+                        self._escaner_numero(
                             m.product_uom._compute_quantity(
                                 m.quantity, m.product_id.uom_id
                             ),
-                            precision_rounding=m.product_id.uom_id.rounding,
+                            m.product_id.uom_id,
                         ),
                     )
                     for m in excedidos

@@ -8,7 +8,7 @@ class StockMove(models.Model):
     _inherit = "stock.move"
 
     escaner_cantidad = fields.Float(
-        string="Controlado",
+        string="Escaneado",
         digits="Product Unit of Measure",
         copy=False,
         readonly=True,

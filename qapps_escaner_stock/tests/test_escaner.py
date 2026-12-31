@@ -90,6 +90,30 @@ class TestEscanerStock(TransactionCase):
         self.assertFalse(res["ok"])
         self.assertEqual(self._linea(res["datos"], self.prod_a)["escaneada"], 2)
 
+    def test_avisos_sin_decimales_de_mas(self):
+        """Las unidades enteras van sin decimales; las que se fraccionan los conservan."""
+        res = self.picking.escaner_escanear("ESC-A", 1)
+        self.assertIn("Artículo A: 1. Faltan 2.", res["mensaje"])
+        res = self.picking.escaner_escanear("ESC-A", 10)
+        self.assertIn("Quedan 2 y se escanearon 10.", res["mensaje"])
+
+        kilo = self.env.ref("uom.product_uom_kgm")
+        granel = self.env["product.product"].create({
+            "name": "Granel", "type": "product", "default_code": "ESC-KG", "uom_id": kilo.id, "uom_po_id": kilo.id,
+        })
+        entrega = self._entrega([(granel, 20.25)], "S-ESC-KG")
+        res = entrega.escaner_escanear("ESC-KG", 1.5)
+        self.assertIn("Granel: 1.5. Faltan 18.75.", res["mensaje"])
+        res = entrega.escaner_escanear("ESC-KG", 18.75)
+        self.assertIn("Granel: 18.75. Faltan 0.", res["mensaje"])
+
+    def test_aviso_al_validar_sin_decimales_de_mas(self):
+        self._con_stock()
+        self.picking.action_assign()
+        self.picking.escaner_escanear("ESC-A", 1)
+        with self.assertRaisesRegex(UserError, r"Artículo A: controlado 1, a procesar 3\n"):
+            self.picking.button_validate()
+
     def test_deshacer_y_reiniciar(self):
         res = self.picking.escaner_escanear("7790000000011", 2)
         res = self.picking.escaner_deshacer(res["move_id"], 2)

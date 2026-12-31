@@ -6,11 +6,14 @@ import os
 import subprocess
 from unittest.mock import patch
 
+import psutil
+
 from odoo import Command
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import new_test_user
 
 _send_signal = subprocess.Popen.send_signal
+_wait_procs = psutil.wait_procs
 
 
 def _send_signal_windows(proceso, sig):
@@ -22,6 +25,21 @@ def _send_signal_windows(proceso, sig):
             raise ProcessLookupError
         return None
     return _send_signal(proceso, sig)
+
+
+def _wait_procs_windows(procs, timeout=None, callback=None):
+    # Al cerrar, ChromeBrowser consulta y mata los procesos de Chrome que siguen vivos tras 15
+    # segundos. Con la PC cargada alguno termina solo justo ahi, y el test ya aprobado falla con
+    # NoSuchProcess. Se los mata aca, tolerando al que ya termino.
+    terminados, vivos = _wait_procs(procs, timeout, callback)
+    for proceso in vivos:
+        try:
+            proceso.kill()
+        except psutil.NoSuchProcess:
+            pass
+    otros, vivos = _wait_procs(vivos, 10, callback)
+    return terminados + otros, vivos
+
 
 # Renderiza la accion cliente en el navegador: si el template OWL no compila, el input no aparece.
 # Comprueba que el input del codigo arranca sin teclado en pantalla y que el boton lo alterna.
@@ -126,7 +144,10 @@ class TestEscanerPantalla(HttpCase):
 
     def _abrir_pantalla(self, js):
         if os.name == "nt":
-            with patch.object(subprocess.Popen, "send_signal", _send_signal_windows):
+            with (
+                patch.object(subprocess.Popen, "send_signal", _send_signal_windows),
+                patch.object(psutil, "wait_procs", _wait_procs_windows),
+            ):
                 self._browser_js(js)
         else:
             self._browser_js(js)
