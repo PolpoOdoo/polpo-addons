@@ -39,7 +39,7 @@ Sin configuración propia.
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_delivery_note",
     "support": "info@polpo.uy",
     "category": "Inventory",
-    "version": "16.0.1.0.0",
+    "version": "16.0.1.0.1",
     "license": "LGPL-3",
     "depends": ["sale_stock"],
     "data": [

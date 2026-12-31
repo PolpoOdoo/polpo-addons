@@ -22,8 +22,9 @@ Sin configuración propia.
 """,
     "author": "Polpo ERP",
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_uy_base",
+    "support": "info@polpo.uy",
     "category": "Localization",
-    "version": "16.0.1.0.3",
+    "version": "16.0.1.0.4",
     "license": "LGPL-3",
     "depends": ["base", "contacts"],
     "data": [

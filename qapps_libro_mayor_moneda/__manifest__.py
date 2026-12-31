@@ -64,7 +64,7 @@ Sin configuración propia. Probado con account_financial_report 16.0.1.18.1.
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_libro_mayor_moneda",
     "support": "info@polpo.uy",
     "category": "Accounting/Accounting",
-    "version": "16.0.1.0.0",
+    "version": "16.0.1.0.1",
     "license": "AGPL-3",
     "depends": ["account_financial_report"],
     "data": [

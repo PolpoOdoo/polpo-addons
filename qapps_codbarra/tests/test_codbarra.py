@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
 """Tests de qapps_codbarra (control de cantidades por lectura de código de barras).
 
-Backport de tests desde v17. NO se incluye el test de purchase.order.button_confirm:
-ese comportamiento vive en qapps_purchase_order.py, feature de v17 que NO se
-backporteó a v16 (codbarra v16 no depende de `purchase`).
-
 Alcance real del módulo (a pesar del nombre, NO valida checksums EAN/GTIN):
   - stock.picking.read_barcode(barcode): busca el product.product cuyo `barcode`
     coincide y, si está en una línea del albarán, incrementa `qty_checked` en 1.
@@ -185,7 +181,7 @@ class TestReadAllBarcode(TestCodbarraBase):
 
 @tagged("post_install", "-at_install")
 class TestWriteOverride(TestCodbarraBase):
-    """Cubre el backport del refactor onchange->write de v17."""
+    """El control se dispara al escribir en el picking, no solo en el formulario."""
 
     def test_write_barcode_dispara_control(self):
         p = self._picking()

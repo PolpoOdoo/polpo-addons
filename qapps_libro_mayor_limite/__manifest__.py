@@ -12,9 +12,9 @@ built on screen or as a PDF. This module counts the lines of the OCA general led
 there are more than the maximum, it shows a message with the number of lines and a button
 that downloads the same ledger in Excel. Excel has no limit.
 
-Measured on a real database: a two-year ledger of about 142,000 lines needed almost 3 GB
-of memory on screen or PDF, and came out in Excel in one minute. A quarter with 20,353
-lines used 551 MB on screen and 1,357 MB as a PDF.
+Which maximum to set: it depends on the memory of the server. Start with a value such as
+25,000 lines and raise or lower it according to how the server responds. The PDF needs
+more memory than the screen, so its maximum should be lower.
 
 Configuration, with system parameters (whole numbers):
 - qapps_libro_mayor_limite.max_lineas: maximum for the screen, and also for the PDF if it
@@ -33,9 +33,9 @@ en pantalla o en PDF. Este módulo cuenta las líneas del libro mayor de OCA
 superan el máximo, muestra un aviso con la cantidad de líneas y un botón que descarga el
 mismo mayor en Excel. El Excel no tiene límite.
 
-Medido en una base real: un mayor de dos años con unas 142.000 líneas necesitó casi 3 GB
-de memoria en pantalla o en PDF, y en Excel salió en un minuto. Un trimestre con 20.353
-líneas usó 551 MB en pantalla y 1.357 MB en PDF.
+Qué máximo poner: depende de la memoria del servidor. Empiece con un valor como 25.000
+líneas y súbalo o bájelo según cómo responda el servidor. El PDF necesita más memoria que
+la pantalla, así que su máximo tiene que ser menor.
 
 Configuración, con parámetros del sistema (números enteros):
 - qapps_libro_mayor_limite.max_lineas: máximo para pantalla, y también para PDF si no hay
@@ -50,7 +50,7 @@ Probado con account_financial_report 16.0.1.18.1.
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_libro_mayor_limite",
     "support": "info@polpo.uy",
     "category": "Accounting/Accounting",
-    "version": "16.0.1.0.0",
+    "version": "16.0.1.0.1",
     "license": "AGPL-3",
     "depends": ["account_financial_report"],
     "data": [],
