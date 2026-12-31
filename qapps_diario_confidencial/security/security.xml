@@ -31,8 +31,8 @@
         <field name="domain_force">[(1, '=', 1)] if user.has_group('qapps_diario_confidencial.group_diario_confidencial') else ['|', ('move_line_id', '=', False), ('journal_id.confidencial', '=', False)]</field>
     </record>
 
-    <!-- Los pagos y las lineas de extracto heredan del asiento por _inherits: la regla del
-         asiento no los filtra. -->
+    <!-- Odoo ya aplica la regla del asiento a los pagos y a las lineas de extracto, por
+         _inherits. Estas dos quedan explicitas para que el bloqueo no dependa de eso. -->
     <record id="regla_pago_diario_confidencial" model="ir.rule">
         <field name="name">Pagos de diarios confidenciales</field>
         <field name="model_id" ref="account.model_account_payment"/>
