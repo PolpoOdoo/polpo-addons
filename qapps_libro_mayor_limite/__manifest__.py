@@ -47,7 +47,7 @@ Probado con account_financial_report 16.0.1.18.1.
 """,
     "sequence": 150,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_libro_mayor_limite",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_libro_mayor_limite",
     "support": "info@polpo.uy",
     "category": "Accounting/Accounting",
     "version": "16.0.1.0.1",
