@@ -53,7 +53,7 @@
     'website': 'https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_currency_rate_bcu',
     'support': 'info@polpo.uy',
     'category': 'Accounting',
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'depends': ['base', 'mail'],
     'external_dependencies': {'python': ['zeep']},
     'license': 'LGPL-3',

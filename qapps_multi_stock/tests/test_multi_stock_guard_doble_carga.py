@@ -20,9 +20,8 @@ seguidas a ``action_confirm()`` sobre el mismo pedido da verde sin guard: el
 el nuestro. ``test_el_core_no_deja_reconfirmar_un_pedido_en_sale`` deja esa
 premisa anclada.
 
-Caso real que lo motivo: tres pedidos con DOS drop-ship validados contra la
-misma linea de venta, creados con minutos de diferencia y por usuarios
-distintos. Se despacho el doble de lo vendido.
+Ejemplo: DOS drop-ship validados contra la misma linea de venta, creados por
+usuarios distintos, despachan el doble de lo vendido.
 
 Casos hermanos que NO se bloquean, y por que la foto se saca antes del loop:
 - R2 crea DOS pickings (despacho + recepcion) por linea en una sola pasada.
@@ -63,7 +62,7 @@ class TestMultiStockGuardDobleCarga(MultiStockCommon):
         picking.sudo().button_validate()
 
     def _rehacer(self, so):
-        """Camino real de produccion: cancelar el pedido y volverlo a borrador.
+        """Cancelar el pedido y volverlo a borrador.
 
         Es la UNICA forma de que ``_multi_stock_apply`` corra dos veces sobre el
         mismo pedido: el core no admite ``action_confirm`` desde ``sale``."""
@@ -93,7 +92,7 @@ class TestMultiStockGuardDobleCarga(MultiStockCommon):
     #  Casos BLOQUEADOS                                                   #
     # ------------------------------------------------------------------ #
     def test_rehacer_tras_dropship_validado_bloquea(self):
-        """Camino real de los pedidos afectados: drop-ship validado, pedido
+        """Drop-ship validado, pedido
         cancelado (el validado sobrevive), vuelto a borrador y reconfirmado."""
         prod = self._producto("Doble carga R3")
         self._stock(prod, 100.0, self.wh_src)

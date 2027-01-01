@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """La pestaña Retenciones / CCE tiene que verse en las notas de credito de
 cliente: ahi se carga el % de retencion en garantia de una NC sin factura
-de origen (port de 17.0)."""
+de origen."""
 from lxml import etree
 
 from odoo.tests import tagged

@@ -46,7 +46,7 @@ el formulario de pago.
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_cheque_info",
     "support": "info@polpo.uy",
     "category": "Accounting",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "license": "LGPL-3",
     "depends": ["account"],
     "data": [

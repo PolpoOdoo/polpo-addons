@@ -90,7 +90,7 @@ class TestCurrentRateUy(TransactionCase):
                                'https://fake/cierre?wsdl')
         cls.IrConfig.set_param('qapps.currency_servicio_cotizacion',
                                'https://fake/cotizacion?wsdl')
-        cls.IrConfig.set_param('qapps.currency_email_notif', 'test@qapps.io')
+        cls.IrConfig.set_param('qapps.currency_email_notif', 'test@example.com')
 
         cls.fecha_cierre = date.today()
 
@@ -324,7 +324,7 @@ class TestCurrentRateUy(TransactionCase):
         nuevo = Mail.search([('id', '>', antes_id)], order='id desc', limit=1)
         self.assertTrue(nuevo)
         self.assertIn('tasa de cambio del día', nuevo.subject)
-        self.assertEqual(nuevo.email_to, 'test@qapps.io')
+        self.assertEqual(nuevo.email_to, 'test@example.com')
 
     def test_send_email_missing_rate_default_polpo(self):
         """Sin parámetro cargado, el aviso cae al mail default (info@polpo.uy)."""

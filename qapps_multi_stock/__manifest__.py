@@ -67,7 +67,7 @@ ubicación de tránsito compartida y los tipos de operación que se usan para el
 despacho, la recepción y el envío directo.
 """,
     "sequence": 160,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Inventory",
     "license": "LGPL-3",
     "author": "Polpo ERP",

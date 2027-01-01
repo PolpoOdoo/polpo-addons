@@ -22,10 +22,9 @@ Son dos causas independientes, y las dos se cubren acá:
    contexto), NO por las permitidas al usuario. El vendedor del mostrador tiene
    permiso sobre las dos compañías pero trabaja con su sucursal sola tildada.
 
-Caso real que lo motivó: venta cargada en la sucursal sin stock y resuelta por
-envío directo desde el depósito central. El vendedor veía la orden con su
-entrega cancelada y ninguna salida, volvió a cargar la venta y se despacharon 6
-unidades por una venta de 3.
+Ejemplo: venta cargada en la sucursal sin stock y resuelta por envío directo
+desde el depósito central. Si el vendedor ve la orden con su entrega cancelada y
+ninguna salida, puede volver a cargar la venta y despachar el doble.
 """
 from odoo.exceptions import AccessError
 from odoo.tests import tagged
@@ -45,7 +44,7 @@ class TestMultiStockVisibilidadOrigen(MultiStockCommon):
         PickingType = cls.env["stock.picking.type"].sudo()
 
         # Se rehace el lado ORIGEN del mapeo en la SEGUNDA compañía: es lo que
-        # reproduce la producción (origen = compañía padre, destino = sucursal).
+        # reproduce la jerarquía (origen = compañía padre, destino = sucursal).
         cls.wh_src_otra = Warehouse.create({
             "name": "Depósito Central (otra compañía)",
             "code": "MSOTR",
@@ -76,7 +75,7 @@ class TestMultiStockVisibilidadOrigen(MultiStockCommon):
             "multi_stock_dropship_type_id": cls.type_dropship_otra.id,
         })
 
-        # Vendedor del mostrador, calcado del usuario real de producción: tiene
+        # Vendedor del mostrador: tiene
         # PERMITIDAS las dos compañías, pero trabaja con la sucursal sola
         # tildada. Lo que lo ciega es allowed_company_ids del contexto, no el
         # permiso. Sin with_user + ese contexto el guard no se ejercita y el
@@ -181,8 +180,7 @@ class TestMultiStockVisibilidadOrigen(MultiStockCommon):
         self.assertIn(dropship.name, so_vendedor.multi_stock_picking_resumen)
 
     def test_entrega_local_cancelada_pero_el_pedido_muestra_la_salida(self):
-        """Reconstruye la pantalla que engañó al mostrador: la entrega del
-        destino queda cancelada y la única salida real vive en la otra
+        """La entrega del destino queda cancelada y la única salida real vive en la otra
         compañía."""
         prod = self._producto("Visib pantalla")
         self._stock(prod, 50.0, self.wh_src_otra)

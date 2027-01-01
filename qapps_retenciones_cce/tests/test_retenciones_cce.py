@@ -72,11 +72,10 @@ class TestRetencionesCce(AccountTestInvoicingCommon):
         """Localiza el asiento de reclasificacion generado al postear `move`.
 
         El modelo crea el asiento con ref = "Retenciones <move.name>", tomando
-        `move.name` durante el pipeline de `_post`. En la base `qa_core`,
-        `qapps_efactura` esta instalado y reasigna `move.name` (via su propia
-        secuencia) DESPUES de que `qapps_retenciones_cce` ya capturo el nombre
-        para el ref, por lo que un match exacto por `ref == "Retenciones " +
-        move.name` no encuentra el asiento. Buscamos por prefijo de ref,
+        `move.name` durante el pipeline de `_post`. Un modulo de facturacion
+        electronica puede reasignar `move.name` (via su propia secuencia)
+        DESPUES de que `qapps_retenciones_cce` ya capturo el nombre para el ref,
+        por lo que un match exacto por `ref == "Retenciones " + move.name` no encuentra el asiento. Buscamos por prefijo de ref,
         acotado al partner y a move_type 'entry' (robusto e independiente del
         nombre final de la factura).
         """

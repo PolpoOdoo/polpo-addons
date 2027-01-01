@@ -39,7 +39,7 @@
         account_check_deposit (OCA) y qapps_cheque_info.
     """,
     'sequence': 150,
-    'version': '18.0.1.3.14',
+    'version': '18.0.1.3.15',
     'category': 'Accounting',
     'license': 'AGPL-3',
     'author': 'Polpo ERP',
