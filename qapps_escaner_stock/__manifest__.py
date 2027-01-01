@@ -38,7 +38,7 @@ productos. Se abre desde Inventario > Operaciones > "Verificar con escáner".
 """,
     "sequence": 150,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_escaner_stock",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_escaner_stock",
     "support": "info@polpo.uy",
     "category": "Inventory/Inventory",
     "version": "17.0.1.0.2",

@@ -60,7 +60,7 @@ Dar el permiso "Ver diarios confidenciales" en la ficha del usuario y después m
 """,
     "sequence": 150,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_diario_confidencial",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_diario_confidencial",
     "support": "info@polpo.uy",
     "category": "Accounting/Accounting",
     "version": "17.0.1.0.1",

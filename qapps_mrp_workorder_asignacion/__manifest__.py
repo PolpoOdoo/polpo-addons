@@ -46,7 +46,7 @@ Sin configuración propia. Requiere las órdenes de trabajo activadas en Fabrica
 """,
     "sequence": 150,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_mrp_workorder_asignacion",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_mrp_workorder_asignacion",
     "support": "info@polpo.uy",
     "category": "Manufacturing/Manufacturing",
     "version": "17.0.1.0.1",
