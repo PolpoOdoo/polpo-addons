@@ -4,7 +4,7 @@ _logger = logging.getLogger(__name__)
 
 
 def migrate(cr, version):
-    """CR-02: revierte la herencia stale base.group_erp_manager ->
+    """Revierte la herencia stale base.group_erp_manager ->
     polpo_credit_risk.group_credit_authorizer en bases actualizadas desde la
     version con implied.
 

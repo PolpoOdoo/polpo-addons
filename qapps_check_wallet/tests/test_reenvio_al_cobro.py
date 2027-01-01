@@ -141,7 +141,7 @@ class TestReenvioAlCobro(AccountTestInvoicingCommon):
     #  (a) No se puede reenviar al cobro un cheque que ya está al cobro    #
     # ------------------------------------------------------------------ #
     def test_agregar_cheque_ya_al_cobro_a_otro_envio_falla(self):
-        """El síntoma del ticket: al guardar el envío nuevo, el one2many le
+        """Regresión: al guardar el envío nuevo, el one2many le
         robaba el cheque al envío original sin decir nada."""
         linea = self._cheque_en_cartera("885001")
         envio_a = self._envio(linea)
@@ -160,8 +160,8 @@ class TestReenvioAlCobro(AccountTestInvoicingCommon):
         self.assertEqual(linea.check_collection_id, envio_a)
 
     def test_validar_envio_con_cheque_de_otro_envio_falla(self):
-        """Defensa de segunda línea, para los envíos que ya quedaron mal
-        armados en producción antes del arreglo: aunque el vínculo esté roto en
+        """Defensa de segunda línea, para los envíos que hayan quedado
+        mal armados: aunque el vínculo esté roto en
         la base, validar tiene que cortar nombrando el envío original."""
         linea = self._cheque_en_cartera("885002")
         envio_a = self._envio(linea)
@@ -244,7 +244,7 @@ class TestReenvioAlCobro(AccountTestInvoicingCommon):
         """``collection_account_id`` es computado, no almacenado: si el mapeo
         por moneda cambia después del envío, el envío ya validado pasa a
         resolver una cuenta puente distinta de la que tiene su asiento. Ahí
-        aparece el síntoma reportado, "no se encontró la línea de cuenta
+        aparece el error "no se encontró la línea de cuenta
         puente", y acreditar contra la cuenta nueva dejaría la vieja
         descuadrada."""
         linea = self._cheque_en_cartera("885012")

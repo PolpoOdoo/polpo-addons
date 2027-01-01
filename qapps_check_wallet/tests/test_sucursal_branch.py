@@ -40,8 +40,8 @@ class TestCheckWalletSucursal(AccountTestInvoicingCommon):
         cls.partner = cls.partner_a
         cls.moneda = cls.matriz.currency_id
 
-        # Toda la infraestructura bancaria vive en la MADRE: es justamente el
-        # escenario del ticket.
+        # Toda la infraestructura bancaria vive en la MADRE: es el
+        # escenario que se prueba.
         cls.cuenta_cartera = cls.env["account.account"].create({
             "name": "Cheques en cartera",
             "code": "CHQBR",
@@ -163,8 +163,8 @@ class TestCheckWalletSucursal(AccountTestInvoicingCommon):
         diarios = self.env["account.journal"].search(dominio)
         self.assertIn(
             self.banco_destino, diarios,
-            'el desplegable "Banco destino" quedaba vacío en la sucursal: '
-            "es el síntoma reportado en el ticket")
+            'el desplegable "Banco destino" debe ofrecer en la sucursal '
+            "el banco de la madre")
 
     def test_dominio_diario_endoso_incluye_el_de_la_madre(self):
         dominio = self._dominio_de(
@@ -255,7 +255,7 @@ class TestCheckWalletSucursal(AccountTestInvoicingCommon):
     #  El documento sigue a los cheques, no a la compañía activa           #
     # ------------------------------------------------------------------ #
     def test_envio_al_cobro_hereda_la_compania_del_cheque(self):
-        """Operar parado en la madre era el workaround. Si los cheques son
+        """También se puede operar parado en la madre. Si los cheques son
         de la sucursal, el documento tiene que nacer en la sucursal: si nacía en
         la madre, conciliar sus líneas contra las del cheque falla por compañías
         distintas."""

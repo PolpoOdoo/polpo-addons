@@ -19,7 +19,7 @@
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_website_autocomplete_uy",
     "support": "info@polpo.uy",
     "category": "Website/eCommerce",
-    "version": "17.0.1.0.3",
+    "version": "17.0.1.0.4",
     "depends": ["website_sale_autocomplete"],
     "license": 'LGPL-3',
     "images": ["static/description/banner.png"],

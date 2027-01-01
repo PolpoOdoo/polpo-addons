@@ -7,7 +7,7 @@
     "interno con tránsito y doble validación, o envío directo "
     "(drop-ship) desde el depósito central al cliente.",
     "sequence": 160,
-    "version": "17.0.1.3.3",
+    "version": "17.0.1.3.4",
     "category": "Inventory",
     "license": 'LGPL-3',
     "author": "Polpo ERP",

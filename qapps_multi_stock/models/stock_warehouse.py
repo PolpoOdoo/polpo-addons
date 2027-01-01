@@ -63,7 +63,7 @@ class StockWarehouse(models.Model):
         string="Solo reabastecimiento interno",
         help="Si está activo, este almacén participa SOLO del reabastecimiento "
         "inter-almacén: al validar un despacho hacia el tránsito se auto-genera "
-        "la recepción en este almacén (SPEC 4.6). NO interviene la venta: una "
+        "la recepción en este almacén. NO interviene la venta: una "
         "venta desde este almacén con faltante sigue el flujo nativo de Odoo "
         "(sin exigir el selector de cumplimiento ni generar traslado/drop-ship "
         "automáticos). Es el caso de un almacén que vende con su propio stock "

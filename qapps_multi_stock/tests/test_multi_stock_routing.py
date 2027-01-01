@@ -120,7 +120,7 @@ class TestMultiStockRouting(MultiStockCommon):
         self.assertNotEqual(deferred.state, "assigned")
 
     def test_r2_parcial_entrega_local_ahora_y_difiere_saldo(self):
-        # Caso del analista: 6 de 10 disponibles local. 6 se entregan ahora (picking
+        # 6 de 10 disponibles local. 6 se entregan ahora (picking
         # propio reservado), 4 vía traslado y diferidos en picking SEPARADO.
         prod = self._producto("R2 parcial")
         self._stock(prod, 6.0, self.wh_dest)
@@ -284,10 +284,10 @@ class TestMultiStockRouting(MultiStockCommon):
         self.assertTrue(all(m.procure_method == "make_to_order" for m in delivery))
 
     # ------------------------------------------------------------------ #
-    #  Cancelación de la venta -> cancela traslados/drop-ship (bug #18)   #
+    #  Cancelación de la venta -> cancela traslados/drop-ship             #
     # ------------------------------------------------------------------ #
     def test_cancelar_venta_cancela_pickings_r2(self):
-        # Bug #18: al cancelar la venta, los pickings inter-sucursal (despacho +
+        # Regresión: al cancelar la venta, los pickings inter-sucursal (despacho +
         # recepción) NO se cancelaban (no comparten el grupo de aprovisionamiento
         # de la venta) y quedaban huérfanos. Deben quedar en 'cancel'.
         prod = self._producto("R2 cancel")

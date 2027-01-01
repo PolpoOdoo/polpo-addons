@@ -10,7 +10,8 @@ Un picking es auto-validable SOLO si:
 - está totalmente reservado (move.quantity >= product_uom_qty).
 
 Los pickings inter-almacén (despacho/recepción) y el saldo diferido en waiting
-deben devolver False. Esto lo usa el auto-validate de polpo.
+deben devolver False. Sirve para que un módulo de
+validación automática decida.
 """
 from odoo.tests import tagged
 
@@ -74,8 +75,8 @@ class TestMultiStockAutoValidable(MultiStockCommon):
         self.assertFalse(so._multi_stock_picking_auto_validable(deferred_picking))
 
     def test_dropship_no_es_auto_validable(self):
-        # El drop-ship va a cliente pero sale del ORIGEN; en producción el origen
-        # es OTRA compañía, y el predicado lo descarta por la guarda
+        # El drop-ship va a cliente pero sale del ORIGEN; con varias compañías el
+        # origen es OTRA, y el predicado lo descarta por la guarda
         # ``picking.company_id != self.company_id``. El common es mono-compañía
         # por regla del proyecto (no se copia res.company), así que aquí origen y
         # venta comparten compañía y esa guarda no aplica: el otro discriminador

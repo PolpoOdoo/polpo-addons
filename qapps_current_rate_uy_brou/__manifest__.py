@@ -21,7 +21,7 @@
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_current_rate_uy_brou",
     "support": "info@polpo.uy",
     "category": "Accounting",
-    "version": "17.0.1.0.9",
+    "version": "17.0.1.0.10",
     "depends": ["base", "account"],
     "license": 'LGPL-3',
     "data": [

@@ -4,7 +4,7 @@
 from odoo import _, models
 from odoo.exceptions import AccessError, UserError
 
-# Misma allowlist que polpo.credit.override.wiz (CR-01): la continuación del
+# Misma allowlist que polpo.credit.override.wiz: la continuación del
 # wizard existe solo para reanudar la confirmación de ventas y el posteo de
 # facturas bloqueadas por riesgo.
 ALLOWED_CONTINUE_METHODS = {

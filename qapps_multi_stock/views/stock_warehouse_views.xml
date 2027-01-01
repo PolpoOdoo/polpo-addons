@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Copyright 2026 QEI SRL (Polpo) - License OPL-1 -->
+<!-- Copyright 2026 QEI SRL (Polpo) - License LGPL-3 -->
 <odoo>
     <record id="view_warehouse_form_multi_stock" model="ir.ui.view">
         <field name="name">stock.warehouse.form.multi.stock</field>

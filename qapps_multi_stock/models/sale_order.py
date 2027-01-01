@@ -30,9 +30,9 @@ class SaleOrder(models.Model):
     está cableado a un almacén concreto, así que el mismo mecanismo sirve en
     ambos sentidos según qué almacén tenga el mapeo cargado.
 
-    Ver SPEC seccion 4. El auto-validate (envio_automatico / venta_directa) vive
-    en los módulos polpo y usa ``_multi_stock_picking_auto_validable`` para
-    decidir, sin forzar cantidades. Los pickings inter-almacén (R2
+    Un módulo que valide entregas automáticamente puede usar
+    ``_multi_stock_picking_auto_validable`` para decidir, sin forzar cantidades.
+    Los pickings inter-almacén (R2
     despacho/recepción + saldo diferido, R3 drop-ship) NUNCA son auto-validables
     de origen: los valida manualmente el usuario de cada compañía.
     """
@@ -87,8 +87,7 @@ class SaleOrder(models.Model):
 
     def _multi_stock_apply(self):
         """Genera los traslados/drop-ship por el FALTANTE real y ajusta la
-        entrega al cliente (entrega lo disponible ahora, difiere el saldo). Ver
-        SPEC 4.2."""
+        entrega al cliente (entrega lo disponible ahora, difiere el saldo)."""
         self.ensure_one()
         wh = self.warehouse_id
         if not wh or not wh.multi_stock_source_warehouse_id:
@@ -96,8 +95,8 @@ class SaleOrder(models.Model):
             return
         if wh.multi_stock_solo_reabastecimiento:
             # Almacén configurado SOLO para reabastecimiento interno: el mapeo
-            # habilita la recepción auto-generada al validar el despacho (SPEC
-            # 4.6, en stock.picking) pero NO interviene la venta. La venta con
+            # habilita la recepción auto-generada al validar el despacho
+            # (en stock.picking) pero NO interviene la venta. La venta con
             # faltante sigue el flujo nativo de Odoo (backorder estándar), sin
             # exigir el selector de cumplimiento ni generar traslado/drop-ship.
             return
@@ -144,7 +143,7 @@ class SaleOrder(models.Model):
                 continue
 
             if not line.multi_stock_mode:
-                # Bloqueante (pedido del analista): el mostrador debe decidir qué
+                # Bloqueante: el mostrador debe decidir qué
                 # hacer con el faltante; un aviso pasivo no se mira. Al levantarse
                 # acá (post super), toda la confirmación hace rollback.
                 raise UserError(
@@ -217,7 +216,7 @@ class SaleOrder(models.Model):
     def _multi_stock_gen_transfer(self, line, qty):
         """R2: crea despacho Origen->Tránsito (compañía del origen) y recepción
         Tránsito->Destino (compañía del destino). Devuelve (picking_out,
-        picking_in). Ambos quedan para validación MANUAL. Ver SPEC 4.3."""
+        picking_in). Ambos quedan para validación MANUAL."""
         self.ensure_one()
         wh = self.warehouse_id
         # sudo: el usuario de la sucursal puede estar SOLO en su compañía y no
@@ -295,7 +294,7 @@ class SaleOrder(models.Model):
         """Entrega ahora la porción disponible y DIFIERE ``qty_origen`` en un
         picking SEPARADO, encadenado (MTO) a la recepción del traslado. Así el
         cliente se lleva lo disponible y el saldo queda pendiente de entrega (y,
-        con política de facturación por entrega, de facturación). Ver SPEC 4.3."""
+        con política de facturación por entrega, de facturación)."""
         self.ensure_one()
         reception_move = picking_in.move_ids[:1]
         delivery_moves = self._multi_stock_delivery_moves(line)
@@ -374,8 +373,8 @@ class SaleOrder(models.Model):
 
     def _multi_stock_gen_dropship(self, line, qty):
         """R3: crea el drop-ship Origen/Existencias -> Cliente (compañía del
-        origen). Queda para validación/reparto MANUAL. Ver SPEC 4.4 y el riesgo
-        contable (ingreso en la compañía del destino, costo en la del origen)."""
+        origen). Queda para validación/reparto MANUAL. Tener en cuenta el
+        efecto contable (ingreso en la compañía del destino, costo en la del origen)."""
         self.ensure_one()
         wh = self.warehouse_id
         # sudo: ver _multi_stock_gen_transfer (el usuario puede no tener acceso a
@@ -466,7 +465,7 @@ class SaleOrder(models.Model):
         inter-almacén (otra compañía o desde tránsito) y el saldo diferido (en
         estado waiting) devuelven False.
 
-        Lo usa el auto-validate de polpo (venta_directa / envio_automatico)."""
+        Sirve para que un módulo de validación automática decida."""
         self.ensure_one()
         if picking.state in ("done", "cancel"):
             return False

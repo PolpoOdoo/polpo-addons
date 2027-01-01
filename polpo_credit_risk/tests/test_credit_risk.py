@@ -28,7 +28,7 @@ wizards/credit_override_wizard.py
   - _compute_can_authorize, button_authorize (permiso, write de override,
     chatter, continúa la operación con bypass_risk).
 
-RUBROS NEGATIVOS (corregido 2026-07-10): _compute_risk_exception normaliza a 0
+RUBROS NEGATIVOS: _compute_risk_exception normaliza a 0
 los rubros incluidos negativos al sumar risk_total. Un rubro incluido negativo
 (p.ej. un cliente con saldo a favor) ya NO rebaja risk_total ni puede enmascarar
 un exceso real. El comportamiento correcto se prueba en test_rubro_negativo_*.
@@ -338,9 +338,8 @@ class TestCreditRisk(AccountTestInvoicingCommon):
 
     def test_mensajes_deuda_vencida_sin_include_no_bloquea(self):
         # Cliente NO parametrizado (include desactivado): aunque tenga deuda
-        # vencida real, no se genera motivo de bloqueo. Este era el bug que
-        # bloqueaba todas las ventas en producción: el chequeo ignoraba la
-        # parametrización del cliente.
+        # vencida real, no se genera motivo de bloqueo. Regresión: el
+        # chequeo tiene que respetar la parametrización del cliente.
         self._stub_deuda_vencida(250.0)
         self.cliente.credit_limit = 0.0
         self.cliente.risk_invoice_unpaid_include = False
@@ -855,7 +854,7 @@ class TestCreditRisk(AccountTestInvoicingCommon):
         )
 
     def test_erp_manager_no_implica_autorizador(self):
-        # CR-02: la autorización de crédito no se hereda de Ajustes
+        # La autorización de crédito no se hereda de Ajustes
         # (erp_manager); se asigna explícitamente por usuario. En bases
         # actualizadas desde la versión con implied, este test falla hasta
         # aplicar la limpieza SQL de res_groups_implied_rel.
@@ -865,7 +864,7 @@ class TestCreditRisk(AccountTestInvoicingCommon):
         )
 
     def test_wizard_authorize_metodo_fuera_de_allowlist_lanza_usererror(self):
-        # CR-01: continue_method está allowlisteado por modelo. Un método
+        # continue_method está allowlisteado por modelo. Un método
         # arbitrario (o el método válido del OTRO modelo) no se ejecuta.
         self.cliente.credit_limit = 10.0
         order = self._venta(amount=100.0)
@@ -883,7 +882,7 @@ class TestCreditRisk(AccountTestInvoicingCommon):
         self.assertEqual(order.state, "draft")
 
     def test_wizard_referencia_modelo_fuera_de_allowlist_no_asignable(self):
-        # CR-01: el Reference solo admite sale.order / account.move; asignar
+        # El Reference solo admite sale.order / account.move; asignar
         # otro modelo falla en la validación del campo.
         with self.assertRaises(ValueError):
             self.env["polpo.credit.override.wiz"].create({
@@ -939,7 +938,7 @@ class TestCreditRisk(AccountTestInvoicingCommon):
         self.patch(Partner, "_compute_risk_account_amount", stub_compute)
 
     def test_rubro_negativo_no_rebaja_risk_total(self):
-        """Un rubro incluido NEGATIVO ya no rebaja risk_total (fix 2026-07-10).
+        """Un rubro incluido NEGATIVO ya no rebaja risk_total.
 
         _compute_risk_exception normaliza a 0 los rubros negativos al sumar.
         Construimos dos rubros incluidos: uno positivo grande y uno negativo
@@ -1113,7 +1112,7 @@ class TestCreditRisk(AccountTestInvoicingCommon):
         )
 
     def test_risk_page_visible_en_persona_fisica_suelta(self):
-        """Caso del ticket: PF sin padre. Es su propio commercial_partner_id,
+        """Persona física sin padre. Es su propio commercial_partner_id,
         así que sin la pestaña los *_include y *_limit eran inalcanzables,
         risk_total quedaba en 0 y la deuda acumulada nunca entraba al control."""
         pf = self.env["res.partner"].create({

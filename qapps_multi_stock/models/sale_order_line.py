@@ -67,7 +67,7 @@ class SaleOrderLine(models.Model):
         "order_id.state",
     )
     def _compute_multi_stock_disponibilidad(self):
-        """Disponibilidad local por línea (ver SPEC 4.1).
+        """Disponibilidad local por línea.
 
         Mide ``free_qty`` (físico - reservado, NO ``qty_available``) en el
         depósito del almacén de la venta. Solo aplica a productos almacenables;

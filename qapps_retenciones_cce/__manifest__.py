@@ -13,8 +13,8 @@ amount_currency al tipo de cambio de la factura y reparto del centavo de redonde
 retenciones). La regularización se hace desde el pago: campos "Tipo de aplicación" y
 "Aplicación a regularizar" en account.payment redirigen la cuenta destino a la cuenta de
 retenciones/CCE y, al confirmar, marcan la retención como Cobrada con fecha y pago
-asociado. Sincroniza la referencia del asiento cuando qapps_efactura renombra la factura
-con el número de CFE.
+asociado. Sincroniza la referencia del asiento cuando un módulo de facturación
+electrónica renombra la factura con el número de CFE.
 
 Para qué sirve:
 Rubros donde el cliente retiene parte de la factura: construcción/obras (retención en
@@ -27,14 +27,15 @@ Genérico multi-cliente (depende solo de account). Contempla facturación en mon
 
 Configuración e integraciones:
 En Ajustes de Contabilidad: "Cuenta Retenciones en garantía" y "Cuenta certificados de
-crédito fiscal" por compañía. Compatible con qapps_efactura (no lo requiere).
+crédito fiscal" por compañía. Compatible con un módulo de facturación
+electrónica (no lo requiere).
     """,
     "sequence": 150,
     "author": "Polpo ERP",
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_retenciones_cce",
     "support": "info@polpo.uy",
     "category": "Accounting",
-    "version": "17.0.1.0.16",
+    "version": "17.0.1.0.17",
     "license": 'LGPL-3',
     "depends": [
         "account",
