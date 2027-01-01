@@ -13,10 +13,9 @@
         </field>
     </record>
 
-    <!-- Sin implied desde base.group_erp_manager: hay bases con usuarios
-         operativos con Ajustes que heredarían la autorización de crédito.
-         El grupo se asigna explícitamente por usuario, mismo criterio que
-         Ver costos / Ver precios. No re-agregar el implied. -->
+    <!-- Sin implied desde base.group_erp_manager: los usuarios
+         operativos con Ajustes heredarían la autorización de crédito.
+         El grupo se asigna explícitamente por usuario. No re-agregar el implied. -->
 
     <!-- Jerarquía de riesgo Usuario < Autorizador (Supervisor) < Gerente:
          el Gerente de Riesgo financiero (OCA) implica al Autorizador de crédito,

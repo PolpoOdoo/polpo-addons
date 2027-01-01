@@ -41,7 +41,7 @@ class TestRepostNoDuplica(AccountTestInvoicingCommon):
         """Asientos de reclasificacion del partner/company de `move`.
 
         Se busca por prefijo de ref y move_type 'entry' (no por
-        `ref == "Retenciones " + move.name`): en bases con qapps_efactura el
+        `ref == "Retenciones " + move.name`): con facturacion electronica el
         nombre de la factura se reasigna despues de capturarse para el ref.
         """
         return self.env["account.move"].search([
@@ -75,10 +75,10 @@ class TestRepostNoDuplica(AccountTestInvoicingCommon):
 
         # Reset a borrador + re-posteo: NO debe generar un segundo asiento.
         # La duplicacion solo es alcanzable en una factura AUN NO aprobada por
-        # DGI: tras la aprobacion, qapps_efactura bloquea button_draft. Se limpia
-        # la identidad CFE y se usa el contexto interno para reproducir el
-        # reset+repost aislado del ciclo DGI.
-        # Los campos de identidad CFE los aporta qapps_efactura; si el modulo no
+        # DGI: tras la aprobacion, el modulo de facturacion electronica bloquea
+        # button_draft. Se limpia la identidad CFE y se usa el contexto interno
+        # para reproducir el reset+repost aislado del ciclo DGI.
+        # Los campos de identidad CFE los aporta ese modulo; si no
         # esta instalado (test aislado) se omiten y el reset a borrador es el normal.
         cfe_reset = {"numero_cfe": False, "serie": False, "state_dgi": "draft"}
         move.sudo().write({k: v for k, v in cfe_reset.items() if k in move._fields})
@@ -97,7 +97,7 @@ class TestRepostNoDuplica(AccountTestInvoicingCommon):
         self.assertEqual(move.reclass_retencion_move_id.id, reclass_id)
 
     def test_repost_reconcilia_receivable_neto_de_retencion(self):
-        # Bug #19: el reset a borrador rompe el reconcile entre el receivable de
+        # Regresion: el reset a borrador rompe el reconcile entre el receivable de
         # la factura y el del asiento de reclasificacion (core:
         # button_draft -> remove_move_reconcile). El re-posteo preservaba el
         # asiento pero NO re-reconciliaba, dejando la cuenta corriente del cliente
@@ -145,7 +145,7 @@ class TestRepostNoDuplica(AccountTestInvoicingCommon):
         )
 
     def test_cancelar_factura_reversa_asiento_reclasificacion(self):
-        # Bug #19 (cancel): al CANCELAR una factura con retenciones el asiento de
+        # Regresion: al CANCELAR una factura con retenciones el asiento de
         # reclasificacion quedaba posteado y HUERFANO (sobrestimando la
         # contrapartida de la retencion). Ahora se reversa (net cero, conciliado
         # con su reversa) y se limpia el vinculo.

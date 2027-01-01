@@ -61,7 +61,7 @@ Configuración:
   bancaria, en la cuenta de pagos del método de pago entrante "manual".
 """,
     "sequence": 150,
-    "version": "17.0.1.5.5",
+    "version": "17.0.1.5.6",
     "category": "Accounting",
     "license": 'AGPL-3',
     "author": "Polpo ERP",

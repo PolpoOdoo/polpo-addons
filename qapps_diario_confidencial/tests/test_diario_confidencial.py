@@ -11,8 +11,6 @@ from odoo.tools import convert_file
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
-from ..models.account_journal import REGLAS
-
 
 @tagged("post_install", "-at_install")
 class TestDiarioConfidencial(AccountTestInvoicingCommon):
@@ -59,10 +57,13 @@ class TestDiarioConfidencial(AccountTestInvoicingCommon):
         return asiento
 
     def _reglas(self):
-        reglas = self.env["ir.rule"].with_context(active_test=False)
-        for xmlid in REGLAS:
-            reglas |= self.env.ref(xmlid)
-        return reglas
+        """Todas las reglas que carga el modulo, leidas de la base y no de REGLAS: una
+        regla del XML que falte en esa lista quedaria apagada para siempre."""
+        datos = self.env["ir.model.data"].sudo().search(
+            [("module", "=", "qapps_diario_confidencial"), ("model", "=", "ir.rule")]
+        )
+        self.assertEqual(len(datos), 7)
+        return self.env["ir.rule"].with_context(active_test=False).browse(datos.mapped("res_id"))
 
     def _ve(self, usuario, asiento):
         movimientos = self.env["account.move"].with_user(usuario).search([("id", "=", asiento.id)])

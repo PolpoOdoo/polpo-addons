@@ -113,7 +113,7 @@ class StockPicking(models.Model):
         resto del módulo)."""
         Warehouse = self.env["stock.warehouse"].sudo()
         Picking = self.env["stock.picking"].sudo()
-        # Almacenes con mapeo de reabastecimiento cargado (en EI: uno).
+        # Almacenes con mapeo de reabastecimiento cargado.
         mapeados = Warehouse.search([("multi_stock_transit_location_id", "!=", False)])
         if not mapeados:
             return

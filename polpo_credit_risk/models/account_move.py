@@ -70,11 +70,11 @@ class AccountMove(models.Model):
     def _credit_risk_is_contado(self):
         """True si el comprobante a emitir es contado (no crédito).
 
-        Reutiliza la única fuente de verdad de qapps_efactura
-        (_es_contado_cfe: término de pago inmediato, o sin término con
+        Si un módulo de facturación electrónica aporta _es_contado_cfe, usa ese
+        criterio (término de pago inmediato, o sin término con
         vencimiento "hoy"), que replica la lógica de fma_pago del CFE, para
         que la exención de riesgo coincida exactamente con lo que se emite
-        como contado ante DGI. Si qapps_efactura no está instalado, cae al
+        como contado ante DGI. Si no hay ninguno instalado, cae al
         chequeo de término de pago inmediato.
         """
         self.ensure_one()

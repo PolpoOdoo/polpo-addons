@@ -49,7 +49,7 @@ Sin configuración propia. Requiere las órdenes de trabajo activadas en Fabrica
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_mrp_workorder_asignacion",
     "support": "info@polpo.uy",
     "category": "Manufacturing/Manufacturing",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "license": "LGPL-3",
     "depends": ["mrp"],
     "data": [

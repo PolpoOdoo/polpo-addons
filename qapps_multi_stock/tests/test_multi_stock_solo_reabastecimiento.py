@@ -3,12 +3,12 @@
 """Modo "solo reabastecimiento" (multi_stock_solo_reabastecimiento).
 
 El almacén participa del reabastecimiento inter-almacén (recepción auto-generada
-al validar el despacho, SPEC 4.6) pero NO interviene la venta: una venta desde
+al validar el despacho) pero NO interviene la venta: una venta desde
 ese almacén con faltante sigue el flujo nativo de Odoo, sin exigir el selector de
 cumplimiento ni generar traslado/drop-ship automáticos.
 
-Caso Palermo: la sucursal vende con su propio stock y se abastece de la planta
-por traslado manual; no quiere el flujo de venta multi-depósito de EI.
+Es el caso de la sucursal que vende con su propio stock y se abastece de la
+planta por traslado manual: no quiere el flujo de venta multi depósito.
 """
 
 from odoo.tests import tagged

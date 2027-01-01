@@ -6,7 +6,7 @@ from markupsafe import Markup, escape
 from odoo import _, fields, models
 from odoo.exceptions import AccessError, UserError
 
-# Allowlist de continuación (CR-01): el wizard existe solo para reanudar la
+# Allowlist de continuación: el wizard existe solo para reanudar la
 # confirmación de ventas y el posteo de facturas bloqueadas por riesgo. Todo
 # par modelo/método fuera de esto es un gadget de ejecución vía RPC.
 ALLOWED_CONTINUE_METHODS = {

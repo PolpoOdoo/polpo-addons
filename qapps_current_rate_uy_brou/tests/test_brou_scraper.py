@@ -90,7 +90,7 @@ class TestBrouScraper(TransactionCase):
 
         El scraper es multi-company por diseño: itera sobre TODAS las
         compañías activas (`fetch_brou_rates` -> `for company in empresas`)
-        y crea una tasa por compañía/moneda/fecha. La base `qa_core` puede
+        y crea una tasa por compañía/moneda/fecha. La base puede
         tener varias compañías, por lo que sin acotar habría N tasas y
         `.rate`/`len()==1` fallarían. Se acota a `self.empresa`
         (= env.company) para validar una sola tasa de forma determinista.

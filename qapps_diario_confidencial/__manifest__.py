@@ -63,7 +63,7 @@ Dar el permiso "Ver diarios confidenciales" en la ficha del usuario y después m
     "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_diario_confidencial",
     "support": "info@polpo.uy",
     "category": "Accounting/Accounting",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.0.1",
     "license": "LGPL-3",
     "depends": ["account"],
     "data": [
