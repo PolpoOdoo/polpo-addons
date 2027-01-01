@@ -43,7 +43,7 @@ Sin configuración propia. Los campos aparecen en el asistente de registro de pa
 el formulario de pago.
 """,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_cheque_info",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_cheque_info",
     "support": "info@polpo.uy",
     "category": "Accounting",
     "version": "18.0.1.0.1",

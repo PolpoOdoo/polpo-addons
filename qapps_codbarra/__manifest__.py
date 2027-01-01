@@ -56,7 +56,7 @@ productos.
 """,
     "sequence": 150,
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_codbarra",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_codbarra",
     "support": "info@polpo.uy",
     "category": "Inventory",
     "version": "18.0.1.0.2",

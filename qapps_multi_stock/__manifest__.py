@@ -71,7 +71,7 @@ despacho, la recepción y el envío directo.
     "category": "Inventory",
     "license": "LGPL-3",
     "author": "Polpo ERP",
-    "website": "https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_multi_stock",
+    "website": "https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_multi_stock",
     "support": "info@polpo.uy",
     "depends": [
         "sale_stock",

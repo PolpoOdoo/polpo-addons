@@ -43,7 +43,7 @@
     'category': 'Accounting',
     'license': 'AGPL-3',
     'author': 'Polpo ERP',
-    'website': 'https://polpo.uy/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_check_wallet',
+    'website': 'https://polpo.uy/modulos-odoo-comunidad?utm_source=odoo_apps&utm_medium=referral&utm_campaign=qapps_check_wallet',
     'support': 'info@polpo.uy',
     'depends': [
         'account_check_deposit',
